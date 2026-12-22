@@ -38,6 +38,10 @@
               api.fn.answers({urlVar02: urlVar02}); //dest name
               api.fn.answers({urlVar03: urlVar03}); //dest code
               api.fn.answers({urlVar04: urlVar04}); ///airline code
+
+              const tmptoken = urlParams.get('token');
+              api.fn.answers({user_token: tmptoken});
+
             }
           };
 
