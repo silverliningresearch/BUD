@@ -142,6 +142,8 @@ function prepareInterviewData() {
   for (i = 0; i < interview_data_full.length; i++) {
     var interview = interview_data_full[i];
 
+    // interview["InterviewDate"] = interview["Interview_Date"];
+
     var interview_year = interview["InterviewDate"].substring(0,4);
     var interview_month = interview["InterviewDate"].substring(5,7);//"2023-04-03 06:18:18"
     var interview_quarter = getQuarterFromMonth(interview_month, interview_year);
