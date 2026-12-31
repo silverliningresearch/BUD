@@ -22,12 +22,14 @@
     <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.js"></script>
 
     <script>
+        let tokenSent = false;
         window.addEventListener('load', function () {
         setTimeout(() => {
           const listSearchHandler = () => {
             console.log("Current Page Index: ", api.fn.getCurrentPageIndex() );
             
-            if ( api.fn.getCurrentPageIndex()==0) {
+            // if ( api.fn.getCurrentPageIndex()==0) 
+            if ( tokenSent === false) {
               const queryString = window.location.search;
               const urlParams = new URLSearchParams(queryString);
               const urlVar01 = urlParams.get('urlVar01');
@@ -43,6 +45,8 @@
               api.fn.answers({urlVar03: urlVar03});
               api.fn.answers({urlVar04: urlVar04});
               api.fn.answers({user_token: tmptoken});
+              tokenSent = true;          
+
             }
           };
 
